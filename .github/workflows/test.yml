@@ -64,7 +64,7 @@ jobs:
 
       - name: Allow installing end-of-life Laravel versions
         if: ${{ matrix.laravel == '^10.0' || matrix.laravel == '^11.0' }}
-        run: composer config policy.advisories.ignore laravel/framework
+        run: composer config policy.advisories.ignore laravel/framework ${{ matrix.laravel == '^10.0' && 'nesbot/carbon' || '' }}
 
       # Remove once tartanlegrand/laravel-openapi releases a version that supports Laravel 13
       # https://github.com/Nova-Edge/laravel-openapi/pull/52
