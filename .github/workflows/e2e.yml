@@ -17,6 +17,7 @@ jobs:
           - "8.3"
           - "8.4"
           - "8.5"
+          - "8.6"
         stability:
           - lowest
           - stable
@@ -36,6 +37,48 @@ jobs:
           php-version: ${{ matrix.php }}
           tools: composer:v2
           coverage: none
+
+      - name: Use Laravel 13 on PHP 8.6
+        if: ${{ matrix.php == '8.6' }}
+        run: composer require "laravel/framework:^13.0" "laravel/tinker:^3.0" --no-interaction --no-update --ansi
+        working-directory: e2e/${{ matrix.package }}
+
+      # Remove once tartanlegrand/laravel-openapi releases a version that supports Laravel 13
+      # https://github.com/Nova-Edge/laravel-openapi/pull/52
+      - name: Allow installing Laravel OpenAPI with Laravel 13
+        if: ${{ matrix.php == '8.6' && matrix.package == 'laravel-openapi' }}
+        run: |
+          composer config repositories.laravel-openapi '{
+            "type": "package",
+            "package": {
+              "name": "tartanlegrand/laravel-openapi",
+              "version": "2.1.2.1",
+              "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/Nova-Edge/laravel-openapi/zipball/v2.1.2"
+              },
+              "require": {
+                "php": "^8.0",
+                "ext-json": "*",
+                "goldspecdigital/oooas": "^2.7.1",
+                "laravel/framework": "^11.0|^12.0|^13.0",
+                "phpdocumentor/reflection-docblock": "^5.0"
+              },
+              "autoload": {
+                "psr-4": {
+                  "Vyuldashev\\LaravelOpenApi\\": "src/"
+                }
+              },
+              "extra": {
+                "laravel": {
+                  "providers": [
+                    "Vyuldashev\\LaravelOpenApi\\OpenApiServiceProvider"
+                  ]
+                }
+              }
+            }
+          }'
+        working-directory: e2e/${{ matrix.package }}
 
       - name: Install Composer dependencies
         run: |
