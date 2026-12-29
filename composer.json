@@ -60,8 +60,8 @@
         "orchestra/testbench": "^7.39|^8.19|^9.0|^10.9|^11.0",
         "phpstan/phpstan": "^2.0",
         "phpstan/phpstan-mockery": "^2.0",
-        "phpunit/php-code-coverage": "^10.0|^11.0|^12.0",
-        "phpunit/phpunit": "^10.0|^11.0|^12.0",
+        "phpunit/php-code-coverage": "^10.0|^11.0|^12.0|^13.0|^14.0",
+        "phpunit/phpunit": "^10.0|^11.0|^12.0|^13.0",
         "swagger-api/swagger-ui": "^3.18.3|^4.0|^5.0",
         "tartanlegrand/laravel-openapi": "^1.5|^2.0",
         "zircote/swagger-php": "^4.1|^5.0|^6.0|^7.0"
