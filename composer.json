@@ -54,7 +54,7 @@
         "symfony/psr-http-message-bridge": "^6.0|^7.0|^8.0"
     },
     "require-dev": {
-        "darkaonline/l5-swagger": "^8.0|^9.0|^10.0|^11.0",
+        "darkaonline/l5-swagger": "^8.0|^9.0|^10.0|^11.0|^12.0",
         "friendsofphp/php-cs-fixer": "^3.41",
         "larastan/larastan": "^3.0",
         "orchestra/testbench": "^7.39|^8.19|^9.0|^10.9|^11.0",
@@ -64,7 +64,7 @@
         "phpunit/phpunit": "^10.0|^11.0|^12.0",
         "swagger-api/swagger-ui": "^3.18.3|^4.0|^5.0",
         "tartanlegrand/laravel-openapi": "^1.5|^2.0",
-        "zircote/swagger-php": "^4.1|^5.0|^6.0"
+        "zircote/swagger-php": "^4.1|^5.0|^6.0|^7.0"
     },
     "suggest": {
         "darkaonline/l5-swagger": "Supported OpenAPI Document Provider.",

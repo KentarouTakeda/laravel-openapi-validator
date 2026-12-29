@@ -9,6 +9,7 @@ use KentarouTakeda\Laravel\OpenApiValidator\Tests\Feature\TestCase;
 use KentarouTakeda\Laravel\OpenApiValidator\Tests\Feature\TestWithTemporaryFilesTrait;
 use OpenApi\Attributes\Get;
 use OpenApi\Attributes\Info;
+use OpenApi\Attributes\JsonContent;
 use OpenApi\Attributes\Property;
 use OpenApi\Attributes\Response;
 use OpenApi\Attributes\Schema;
@@ -86,7 +87,11 @@ class L5SwaggerResolverTestController
     #[Get(
         path: '/',
         responses: [
-            new Response(response: 200, description: 'OK'),
+            new Response(
+                response: 200,
+                description: 'OK',
+                content: new JsonContent(ref: L5SwaggerResolverTestUser::class),
+            ),
         ]
     )]
     public function __invoke(): void

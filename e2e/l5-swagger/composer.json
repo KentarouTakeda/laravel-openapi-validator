@@ -13,7 +13,7 @@
     ],
     "require": {
         "php": "^8.2",
-        "darkaonline/l5-swagger": "^11.0",
+        "darkaonline/l5-swagger": "^11.0|^12.0",
         "kentaroutakeda/laravel-openapi-validator": "@dev",
         "laravel/framework": "^12.0|^13.0",
         "laravel/tinker": "^2.10.1|^3.0"
